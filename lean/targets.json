@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bd030bd326a32b4590b1810646e92f521ad8702cd04c958ef85ca1523c904422",
-      "source": {
-        "revision": "59dbb020a9bb027ae6405135c857e48b9f86d3ff",
-        "path": "README.md",
-        "sha256": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 5, printed page 53, last paragraph before Section 6, the polynomial existence problem.",
-        "prior_credit": "Erdős and Graham posed the question. Dubickas and Novikas supplied collisions through degree three. Euler supplied a collision for the pure fourth power. Ruzsa constructed a related rounded real-quintic sequence."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an integer-coefficient polynomial $f$ such that two different increasing pairs of nonnegative integers always give different sums of polynomial values?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什第 324 题：整系数多项式取值的两两和互异",
           "value": "单射准确刻画所有递增索引对的和是否互异。证明需给出满足条件的整系数多项式，否证需说明每个整系数多项式都有碰撞。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Pairs containing zero as the smaller index are covered, and pairs with equal coordinates are excluded. Different admissible pairs may share an index. The injectivity condition still applies to those pairs and forces the remaining coordinates to agree when the sums agree.",
+        "correspondence": {
+          "conclusion": "For any two admissible pairs, equality of their integer sums implies equality of the two pairs. Equality of products is equality in both coordinates, so this is equivalent to different admissible pairs having different sums.",
+          "correspondence": "The README and same-revision administrator response agree in the English and Chinese title, source, statement and assumptions. KaTeX 0.19.1 rendered one statement formula and seven assumption formulas for each language in each copy, including the nonnegative subscript, the two strict inequalities and the three equalities. The stored Lean statement matches the frozen definition body, whose SHA-256 matches the review context.",
+          "definitions": "The book states the strict order explicitly. The indexed problem identifies the intended polynomial ring as the integer-coefficient ring and the argument pairs as nonnegative integers. The frozen Lean line uses the integer polynomial type, natural pairs and the integer evaluation map. https://www.erdosproblems.com/324#neutral",
+          "hypotheses": "For each comparison, each pair independently has a first index strictly less than its second index. Pair membership supplies these two conditions. Arguments are unbounded, and evaluators receive their exact integer casts.",
+          "reviewer": "site-review-S_y7fWNGFKMgQr-pZ-8Ecz6W9zh0G1y3CfOlPDyQJcc",
+          "scope": "This main part covers existence over all integer-coefficient polynomials. A proof of the fifth-power claim would supply a witness. A counterexample to that claim would rule out only that witness. A degree lower bound, a finite search, or an upper bound on the number of quintic collisions leaves the general decision open.",
+          "source_statement": "Erdős and Graham, Old and new problems and results in combinatorial number theory, Monographies de L’Enseignement Mathématique 28 (1980), section 5, printed p. 53, PDF p. 49, final paragraph before section 6. The original reads “Find a polynomial f(x) such that all the sums f(a) + f(b), a < b, are distinct.” The same paragraph calls the fifth power a candidate and states that the authors cannot prove it or any polynomial works. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=49"
+        },
+        "dependencies": "The target is a closed definition of type Prop using Mathlib's integer polynomials, natural numbers, product and set operations, set injectivity and integer addition. The matching upstream statement at lines 32–39 has a placeholder proof. It serves as a formal statement reference. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/324.lean#L37",
+        "domains": "The coefficient ring and sum codomain are the integers. Both indices of both pairs are naturals, which include zero and are unbounded. For the existence question, a witness on the positive integers yields a nonnegative-domain witness by substituting the variable plus one, which preserves integer coefficients. A witness on the nonnegative domain restricts to positive integers.",
+        "evidence": {
+          "audit_sha256": "7d098cbdcf2ad3fdd7fe240c3d1dfad63bc16000e468d1469bacc06b34e4f13c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "39c346bdeb3c3dece760c20c1a9d2651a5717f6f40af83b12d09733d3ac0ca37"
+        },
+        "nonvacuity": "The admissible set contains distinct pairs such as (0, 1) and (0, 2). The zero and other constant polynomials give them equal sums. This example demonstrates that the property places a genuine condition on the witness.",
+        "preparer": "site-publication-59dbb020a9bb027ae6405135c857e48b9f86d3ff",
+        "reviewer": "site-review-S_y7fWNGFKMgQr-pZ-8Ecz6W9zh0G1y3CfOlPDyQJcc",
+        "source_sha256": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c",
+        "target_digest": "bd030bd326a32b4590b1810646e92f521ad8702cd04c958ef85ca1523c904422"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, printed page 53, last paragraph before Section 6, the polynomial existence problem.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the question. Dubickas and Novikas supplied collisions through degree three. Euler supplied a collision for the pure fourth power. Ruzsa constructed a related rounded real-quintic sequence.",
+        "revision": "59dbb020a9bb027ae6405135c857e48b9f86d3ff",
+        "sha256": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c"
+      },
+      "state": "ready",
+      "target_digest": "bd030bd326a32b4590b1810646e92f521ad8702cd04c958ef85ca1523c904422"
     }
   }
 }

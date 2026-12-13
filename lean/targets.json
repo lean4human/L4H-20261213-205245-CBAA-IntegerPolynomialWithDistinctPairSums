@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-205245-CBAA-IntegerPolynomialWithDistinctPairSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bd030bd326a32b4590b1810646e92f521ad8702cd04c958ef85ca1523c904422",
+      "source": {
+        "revision": "63c6dea933a3dbccb964c71ebc652e0dca881736",
+        "path": "README.md",
+        "sha256": "35f574ddcb66c60316dae038ee8b87589eb94df4deb0f7f3db17e9e2074507ce",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, printed page 53, last paragraph before Section 6, the polynomial existence problem.",
+        "prior_credit": "Erdős and Graham posed the question. Dubickas and Novikas supplied collisions through degree three. Euler supplied a collision for the pure fourth power. Ruzsa constructed a related rounded real-quintic sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer-coefficient polynomial $f$ such that two different increasing pairs of nonnegative integers always give different sums of polynomial values?",
+          "title": "Erdős Problem 324 on Distinct Pair Sums of Integer Polynomial Values",
+          "value": "The injectivity statement records the same two-index uniqueness for every pair. A proof supplies an integer polynomial, and a refutation gives a collision for every integer polynomial."
+        },
+        "zh": {
+          "statement": "是否存在一个整系数多项式 $f$，使任意两个不同的递增非负整数对所得的多项式取值之和都不同？",
+          "title": "埃尔德什第 324 题：整系数多项式取值的两两和互异",
+          "value": "单射准确刻画所有递增索引对的和是否互异。证明需给出满足条件的整系数多项式，否证需说明每个整系数多项式都有碰撞。"
+        }
+      }
+    }
+  }
 }

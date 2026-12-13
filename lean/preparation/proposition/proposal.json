@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer-coefficient polynomial $f$",
+      "id": "existence-and-coefficients",
+      "lean_fragment": "∃ f : Polynomial ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a,b,c,d\\in\\mathbb{Z}_{\\ge 0}$ 满足 $a<b$、$c<d$",
+      "id": "input-domain-and-strict-order",
+      "lean_fragment": "{(a, b) : ℕ × ℕ | a < b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(a)+f(b)=f(c)+f(d)$ implies",
+      "id": "sum-of-two-evaluations",
+      "lean_fragment": "fun (a, b) => f.eval (a : ℤ) + f.eval (b : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The required property is that $f(a)+f(b)=f(c)+f(d)$ implies $a=c$ and $b=d$.",
+      "id": "pair-uniqueness",
+      "lean_fragment": "{(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => f.eval (a : ℤ) + f.eval (b : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-59dbb020a9bb027ae6405135c857e48b9f86d3ff",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states existence of one integer-coefficient polynomial whose pair sums are injective on strictly increasing pairs of nonnegative integers. A proof establishes a witness valid for all such pairs. A disproof establishes that every proposed polynomial has two different pairs with the same sum.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the existence question in their 1980 book. Artūras Dubickas and Aivaras Novikas established collisions for degrees up to three. Leonhard Euler found a collision for fourth powers. Imre Z. Ruzsa constructed a related Sidon sequence by taking the integer parts of the values of a real quintic on a tail. The Formal Conjectures authors recorded the general question in Lean.",
+      "motivation": "A polynomial rule for the sequence would make each sum of two terms with different indices identify the two indices uniquely. The question asks whether integer coefficients permit this property across the whole sequence.",
+      "statement": "Does there exist an integer-coefficient polynomial $f$ such that two different increasing pairs of nonnegative integers always give different sums of polynomial values?",
+      "title": "Erdős Problem 324 on Distinct Pair Sums of Integer Polynomial Values"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求存在一个整系数多项式，使取值之和在严格递增的非负整数对上具有单射性。证明需确立同一个多项式对所有这些数对都有效。否证需说明每个整系数多项式都有两个不同的递增数对取得相同的和。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八零年的书中提出存在性问题。阿图拉斯·杜比卡斯和艾瓦拉斯·诺维卡斯给出了次数至多三时的碰撞。莱昂哈德·欧拉给出了纯四次幂的碰撞。伊姆雷·鲁扎把实系数五次多项式在充分大整数处的值向下取整，构造了相关的西顿数列。Formal Conjectures 的作者用 Lean 记录了主问。",
+      "motivation": "若能用一条多项式公式生成这样的数列，从不同索引处取两项相加，所得的和就能唯一确定这两个索引。原题问整系数多项式能否在整个非负整数定义域上做到这一点。",
+      "statement": "是否存在一个整系数多项式 $f$，使任意两个不同的递增非负整数对所得的多项式取值之和都不同？",
+      "title": "埃尔德什第 324 题：整系数多项式取值的两两和互异"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-205245-CBAA-IntegerPolynomialWithDistinctPairSums",
+  "review_scope": {
+    "boundary_cases": "Pairs containing zero as the smaller index are covered, and pairs with equal coordinates are excluded. Different admissible pairs may share an index. The injectivity condition still applies to those pairs and forces the remaining coordinates to agree when the sums agree.",
+    "correspondence": {
+      "conclusion": "For any two admissible pairs, equality of their integer sums implies equality of the two pairs. Equality of products is equality in both coordinates, so this is equivalent to different admissible pairs having different sums.",
+      "correspondence": "The README and same-revision administrator response agree in the English and Chinese title, source, statement and assumptions. KaTeX 0.19.1 rendered one statement formula and seven assumption formulas for each language in each copy, including the nonnegative subscript, the two strict inequalities and the three equalities. The stored Lean statement matches the frozen definition body, whose SHA-256 matches the review context.",
+      "definitions": "The book states the strict order explicitly. The indexed problem identifies the intended polynomial ring as the integer-coefficient ring and the argument pairs as nonnegative integers. The frozen Lean line uses the integer polynomial type, natural pairs and the integer evaluation map. https://www.erdosproblems.com/324#neutral",
+      "hypotheses": "For each comparison, each pair independently has a first index strictly less than its second index. Pair membership supplies these two conditions. Arguments are unbounded, and evaluators receive their exact integer casts.",
+      "reviewer": "site-review-S_y7fWNGFKMgQr-pZ-8Ecz6W9zh0G1y3CfOlPDyQJcc",
+      "scope": "This main part covers existence over all integer-coefficient polynomials. A proof of the fifth-power claim would supply a witness. A counterexample to that claim would rule out only that witness. A degree lower bound, a finite search, or an upper bound on the number of quintic collisions leaves the general decision open.",
+      "source_statement": "Erdős and Graham, Old and new problems and results in combinatorial number theory, Monographies de L’Enseignement Mathématique 28 (1980), section 5, printed p. 53, PDF p. 49, final paragraph before section 6. The original reads “Find a polynomial f(x) such that all the sums f(a) + f(b), a < b, are distinct.” The same paragraph calls the fifth power a candidate and states that the authors cannot prove it or any polynomial works. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=49"
+    },
+    "dependencies": "The target is a closed definition of type Prop using Mathlib's integer polynomials, natural numbers, product and set operations, set injectivity and integer addition. The matching upstream statement at lines 32–39 has a placeholder proof. It serves as a formal statement reference. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/324.lean#L37",
+    "domains": "The coefficient ring and sum codomain are the integers. Both indices of both pairs are naturals, which include zero and are unbounded. For the existence question, a witness on the positive integers yields a nonnegative-domain witness by substituting the variable plus one, which preserves integer coefficients. A witness on the nonnegative domain restricts to positive integers.",
+    "nonvacuity": "The admissible set contains distinct pairs such as (0, 1) and (0, 2). The zero and other constant polynomials give them equal sums. This example demonstrates that the property places a genuine condition on the witness.",
+    "preparer": "site-publication-59dbb020a9bb027ae6405135c857e48b9f86d3ff",
+    "reviewer": "site-review-S_y7fWNGFKMgQr-pZ-8Ecz6W9zh0G1y3CfOlPDyQJcc",
+    "source_sha256": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c",
+    "target_digest": "bd030bd326a32b4590b1810646e92f521ad8702cd04c958ef85ca1523c904422"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 5, printed page 53, last paragraph before Section 6, the polynomial existence problem.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the question. Dubickas and Novikas supplied collisions through degree three. Euler supplied a collision for the pure fourth power. Ruzsa constructed a related rounded real-quintic sequence.",
+    "revision": "59dbb020a9bb027ae6405135c857e48b9f86d3ff",
+    "sha256": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c"
+  },
+  "source_digest": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c",
+  "sources": {
+    "README.md": {
+      "sha256": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ f : Polynomial ℤ, {(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => f.eval (a : ℤ) + f.eval (b : ℤ)\n)\n",
+    "state": "preparing",
+    "target_digest": "bd030bd326a32b4590b1810646e92f521ad8702cd04c958ef85ca1523c904422"
+  },
+  "target_id": "proposition"
+}

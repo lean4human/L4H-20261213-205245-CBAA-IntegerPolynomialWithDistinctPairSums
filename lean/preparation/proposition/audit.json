@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零多项式和常数多项式属于量化类型，但在两组不同递增数对上产生相同的和。所有有限次数都在量化范围内。",
+      "clause": "existence-and-coefficients",
+      "conclusion": "肯定方向确立至少一个满足成对和单射条件的多项式，符合原书的 Find 和索引的 Does there exist。",
+      "definitions": "Polynomial ℤ 是整系数单变量多项式类型，与固定上游声明的 ℤ[X] 记号对应。",
+      "dependencies": "原书给出存在性问题，Bloom 的第 324 题补明整数系数，固定上游用同一多项式类型表述这一条件。",
+      "hypotheses": "多项式的系数属于整数。次数、首项系数、常数项、有无单调性及是否单项式均未额外设限。",
+      "nonvacuity": "量化类型至少含零多项式。用两组具体数对可否定零多项式的候选资格，所以仅证明该类型非空无法完成原问。",
+      "quantifiers": "外层是存在一个多项式，内层才普遍检查输入对。同一见证必须适用于所有合法比较，量词次序固定。",
+      "scope_and_credit": "主问归功于 Erdős 和 Graham 的一九八零年原书。原段的五次幂给出独立候选命题，其肯定结果足以解决主问，其反例仅排除这个候选。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零可以出现在较小位置，对角线不属于集合。主问若从正整数起算，给见证作变量加一的平移即可覆盖非负整数，反方向只需限制定义域。",
+      "clause": "input-domain-and-strict-order",
+      "conclusion": "蕴含式对所有这类数对成立。每个含有两个相异索引的无序选择都有唯一升序代表，因此交换同一对的次序不会产生人为反例。",
+      "definitions": "索引页的非负整数由 ℕ 表示。集合用自然数积类型表示有序对，集合谓词 a < b 恰是每对的严格顺序。",
+      "dependencies": "原书第 53 页明确写严格小于。第 324 题索引的题干明确写非负整数，两项信息都在上游固定 Lean 的集合中逐字落实。",
+      "hypotheses": "首对要求 a < b，次对要求 c < d。原题和 Lean 的顺序都约束对内索引，对间允许有一个共用索引。",
+      "nonvacuity": "零和一、零和二给出两组不同的合法数对。这样的定义域无限，不能由检查有限区间或单一数对覆盖。",
+      "quantifiers": "Set.InjOn 对定义域内的任意两对输入作普遍比较，四个索引分别量化。每对的成员资格独立判断。",
+      "scope_and_credit": "这是 Erdős 和 Graham 的索引对问题在 Bloom 索引中的精确范围。附注里的西顿集说法提供背景，实际匹配以明确写出严格顺序的题干为准。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "多项式可以在零处求值，取值也可能为负。整数运算保留这些值和它们的和，避免了自然数值域会隐含的非负限制。",
+      "clause": "sum-of-two-evaluations",
+      "conclusion": "两个函数输出相等恰好是稿中两个二项和的等式。式中每侧恰有两次对同一多项式的求值，构成单射条件的前件。",
+      "definitions": "自然索引精确嵌入整数，f.eval 在整数处求值，随后以整数加法合成该对的一个输出。第二对使用同一规则。",
+      "dependencies": "只依赖 Mathlib 的 Polynomial.eval、自然数到整数的嵌入及整数加法。欧拉等式可独立用整数幂计算核实。",
+      "hypotheses": "合法性由数对的两个索引约束决定。对求得的整数值及其和未施加正性、增长率或任何额外限制。",
+      "nonvacuity": "欧拉的实例给出两个合法递增数对，其四次幂和均为 635318657，显示等和值条件在实际候选中可以触发。",
+      "quantifiers": "求值函数对每个合法输入对使用同一个外层量化的多项式。比较两个数对时只替换函数的索引参数。",
+      "scope_and_credit": "MathWorld 式（121）及其出处支持欧拉的纯四次幂碰撞。Ruzsa 的出版社摘要和 Dubickas–Novikas 第 1 节支持实系数五次多项式尾部取整的相关构造。二者的结论各有独立范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一数对和自身比较时结论成立。共用一项的不同数对也必须比较，而顺序颠倒的数对以及包含重复索引的数对被严格顺序排除。",
+      "clause": "pair-uniqueness",
+      "conclusion": "相同和值推出相同数对，等价于任意两个不同合法数对具有不同和值，故原题的肯定与否定方向都可由这一闭合命题承载。",
+      "definitions": "Lean 的积类型相等恰好等价于第一坐标相等且第二坐标相等，对应原稿的 a=c 与 b=d 两个结论。",
+      "dependencies": "单射性来自 Mathlib 的 Set.InjOn 和积类型相等。静态审阅引用的是固定声明正文，本轮的验收范围为来源与命题对应。",
+      "hypotheses": "两个递增数对都在定义域内，并且它们的整数值和相等。否证时的两个数对必须不同，每对仍须满足严格递增。",
+      "nonvacuity": "例如一次多项式取恒等值时，数对 (0, 3) 和 (1, 2) 的和相等。这是合法碰撞，也说明结论要求对各坐标进行比较。",
+      "quantifiers": "展开 InjOn 得到对任意两个集合成员，若它们的像相等则两成员相等。在经典逻辑下，对外层存在取否定得到每个多项式至少有一对碰撞。",
+      "scope_and_credit": "Dubickas 与 Novikas 的第 1 节及定理 1.1 通过排序四个不同正整数给出低次碰撞，负首项可整体取负而保持和相等。四次幂实例、低次结果、有限搜索和解数上界都只覆盖本题的一部分证据范围，主问完整解答缺证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "39c346bdeb3c3dece760c20c1a9d2651a5717f6f40af83b12d09733d3ac0ca37",
+  "repository": "lean4human/L4H-20261213-205245-CBAA-IntegerPolynomialWithDistinctPairSums",
+  "reviewer_operation": "site-review-S_y7fWNGFKMgQr-pZ-8Ecz6W9zh0G1y3CfOlPDyQJcc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 53 页第 5 节末段先提出在严格递增数对上取得互异和的多项式存在性，再以五次幂为候选，并明确说无法证明该候选或其他多项式有效。第 324 题索引的题干明确写出整系数及非负整数。固定 Formal Conjectures 修订 9bc65daced6ad17f08f3fada894af359ce75c38b 第 37 行为主问，第 46 行另列五次幂。原书的提问与索引的精确域共同支持本题范围。冻结目标只把上游主问的 ℤ[X] 写成 Polynomial ℤ。证明方向确立一个适用于所有合法数对的见证。否证方向在经典逻辑下对所有整系数多项式给出不同合法数对的同和碰撞。KaTeX 0.19.1 验证了冻结稿和管理详情两份中英文题面和假设，每份每语一处题面公式与七处假设公式。管理详情的作者、书名、1980 年、丛刊第 28 卷、印本页码与原引文相符。数论、加法数论、Erdős 问题合集及开放问题标签与题目及原始语境一致。引用中的低次碰撞、欧拉的四次幂实例和鲁扎的取整构造各有出处且仅覆盖各自范围。现有材料没有主问的完整证成或否证，因此保存的引文无需完整解答角色。",
+  "source_digest": "1d60b54fb77740d6eb171f595b665344c70eef95161545ac3081ebed13b1466c",
+  "target_id": "proposition"
+}
